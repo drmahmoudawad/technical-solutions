@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حلول تقنية للبزنس | Technical Solutions for Business</title>
+<meta name="description" content="برامج وأدوات عملية لأصحاب الصيدليات والمشاريع الصغيرة: تطبيق حضور ومهام، تحليل مبيعات، وقوالب إكسل جاهزة.">
+<meta property="og:title" content="حلول تقنية للبزنس | Technical Solutions for Business">
+<meta property="og:description" content="تطبيق حضور ومهام، تحليل مبيعات، وقوالب إكسل جاهزة لأصحاب الصيدليات والمشاريع الصغيرة.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#101a30; --card:#131f3a; --line:#22304f;
+    --text:#eef3ff; --muted:#a8b6d8; --brand:#38bdf8; --brand2:#818cf8;
+    --green:#25d366; --amber:#fbbf24;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+  .logo small{display:block;font-size:.62rem;font-weight:500;color:var(--muted);letter-spacing:.06em}
+  .navlinks{display:flex;gap:22px;font-weight:700;font-size:.95rem}
+  .navlinks a{color:var(--muted);transition:color .2s}
+  .navlinks a:hover{color:var(--text)}
+  @media(max-width:640px){.navlinks{display:none}}
+
+  /* Hero */
+  .hero{padding:88px 0 64px;text-align:center;background:
+    radial-gradient(600px 300px at 80% -50px,rgba(56,189,248,.18),transparent),
+    radial-gradient(500px 260px at 15% -30px,rgba(129,140,248,.16),transparent)}
+  .badge{display:inline-block;border:1px solid var(--line);background:var(--bg2);color:var(--muted);border-radius:999px;padding:6px 16px;font-size:.85rem;font-weight:700;margin-bottom:22px}
+  .hero h1{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:900;line-height:1.35;margin-bottom:18px}
+  .hero h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:640px;margin:0 auto 34px;color:var(--muted);font-size:1.15rem}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:1rem;border-radius:14px;padding:13px 26px;transition:transform .15s,box-shadow .15s;border:1px solid transparent}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#07101f;box-shadow:0 8px 26px rgba(56,189,248,.28)}
+  .btn-wa{background:var(--green);color:#06230f;box-shadow:0 8px 26px rgba(37,211,102,.25)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:var(--bg2)}
+  .btn-sm{padding:9px 18px;font-size:.9rem;border-radius:11px}
+
+  /* Sections */
+  section{padding:64px 0}
+  .sec-title{text-align:center;margin-bottom:14px;font-size:1.9rem;font-weight:900}
+  .sec-sub{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 44px}
+
+  .grid{display:grid;gap:22px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:900px){.grid-3{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 26px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--brand);transform:translateY(-4px)}
+  .card .icon{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:18px}
+  .i-blue{background:rgba(56,189,248,.14)} .i-amber{background:rgba(251,191,36,.13)} .i-green{background:rgba(37,211,102,.13)}
+  .card h3{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+  .card .tag{font-size:.78rem;font-weight:700;color:var(--brand);margin-bottom:14px}
+  .card ul{list-style:none;margin-bottom:22px;flex:1}
+  .card li{color:var(--muted);font-size:.97rem;padding:5px 0;padding-inline-start:24px;position:relative}
+  .card li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--brand);font-weight:900}
+  .card .actions{display:flex;flex-direction:column;gap:10px}
+
+  .price-row{display:flex;justify-content:space-between;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.92rem}
+  .price-row b{color:var(--amber)}
+  .price-row a{color:var(--brand);font-weight:700}
+
+  /* Why */
+  .why{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .why .grid-3{text-align:center}
+  .why .num{font-size:2rem;margin-bottom:10px}
+  .why h4{font-size:1.1rem;font-weight:800;margin-bottom:6px}
+  .why p{color:var(--muted);font-size:.95rem}
+
+  /* Contact */
+  .contact-card{background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(129,140,248,.12));border:1px solid var(--line);border-radius:24px;padding:44px 30px;text-align:center}
+  .socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;color:var(--muted);font-size:.88rem}
+  footer .en{margin-top:14px;font-size:.85rem;direction:ltr;color:#7f8fb3}
+
+  .float-wa{position:fixed;bottom:22px;inset-inline-start:22px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,.4)}
+  .float-wa svg{width:30px;height:30px;fill:#06230f}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <div class="mark">⚡</div>
+      <div>حلول تقنية للبزنس<small>TECHNICAL SOLUTIONS FOR BUSINESS</small></div>
+    </div>
+    <nav class="navlinks">
+      <a href="#products">منتجاتنا</a>
+      <a href="#why">ليه إحنا</a>
+      <a href="#contact">تواصل معانا</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="badge">حلول تقنية للبزنس 🇪🇬</div>
+    <h1>أدوات تقنية <span>بتريّح شغلك</span><br>وتكبّر بيزنسك</h1>
+    <p>بنبني برامج عملية لأصحاب الصيدليات والمشاريع الصغيرة: تطبيق حضور ومهام لموظفيك، تحليل مبيعات يحوّل بياناتك لقرارات، وقوالب إكسل جاهزة تشتغل من أول يوم.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://attendance-tasks-demo.onrender.com/" target="_blank" rel="noopener">جرّب تطبيق الحضور مجانًا</a>
+      <a class="btn btn-wa" href="https://wa.me/201094623965" target="_blank" rel="noopener">تواصل واتساب</a>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <h2 class="sec-title">منتجاتنا</h2>
+    <p class="sec-sub">ثلاث أدوات بتغطي أهم احتياجات أي بيزنس صغير: الناس، الفلوس، والتنظيم.</p>
+    <div class="grid grid-3">
+
+      <div class="card">
+        <div class="icon i-blue">🕐</div>
+        <h3>تطبيق حضور ومهام</h3>
+        <div class="tag">أندرويد • آيفون • ويندوز • متصفح</div>
+        <ul>
+          <li>كل موظف يسجّل حضور وانصراف بضغطة من موبايله</li>
+          <li>الوقت والموقع (GPS) وصورة سيلفي اختيارية للتأكيد</li>
+          <li>لوحة تحكم للمدير: الحضور والتأخير والمهام والأداء</li>
+          <li>فروع متعددة، وتنبيه لو حد سجّل من خارج نطاق الفرع</li>
+          <li>تقارير شهرية جاهزة للمرتبات</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary btn-sm" href="https://attendance-tasks-demo.onrender.com/" target="_blank" rel="noopener">جرّب النسخة التجريبية</a>
+          <a class="btn btn-ghost btn-sm" href="https://wa.me/201094623965" target="_blank" rel="noopener">اطلب نسخة لبيزنسك</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon i-amber">📊</div>
+        <h3>تحليل المبيعات</h3>
+        <div class="tag">برنامج ويندوز للصيدليات</div>
+        <ul>
+          <li>بياخد بيانات الصيدلية (مبيعات، عملاء) ويطلّع منها قرارات</li>
+          <li>تحليل مبيعات تفصيلي: الأصناف الأنشط والأكثر ربحًا</li>
+          <li>إدارة علاقات العملاء (CRM)</li>
+          <li>تقييم أداء الموظفين والورديات وساعات العمل</li>
+          <li>بياناتك تفضل على جهازك، مش على سيرفرات حد</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-wa btn-sm" href="https://wa.me/201094623965" target="_blank" rel="noopener">اطلب عرضًا توضيحيًا</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="icon i-green">📑</div>
+        <h3>قوالب إكسل جاهزة</h3>
+        <div class="tag">شيتات محاسبة للمشاريع الصغيرة والفريلانسرز</div>
+        <ul>
+          <li>تشتغل فورًا من غير خبرة محاسبية</li>
+          <li>تدعم الجنيه والعملات الخليجية (ريال، درهم...)</li>
+          <li>ضريبة وVAT وقيم بتتعدل حسب شغلك</li>
+          <li>شراء مرة واحدة، تشتغل معاك للأبد</li>
+        </ul>
+        <div class="actions">
+          <div class="price-row"><span>حزمة محاسبة المشروع الصغير</span><b>15$</b></div>
+          <div class="price-row"><span>متتبع دخل وضرائب الفريلانسر</span><b>10$</b></div>
+          <div class="price-row"><span>الميزانية الشخصية وسداد الديون</span><b>8$</b></div>
+          <a class="btn btn-primary btn-sm" href="https://mahmoudawad6.gumroad.com/" target="_blank" rel="noopener">تصفّح المتجر</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <h2 class="sec-title">ليه إحنا؟</h2>
+    <p class="sec-sub">أدوات اتبنت من خبرة حقيقية في إدارة الصيدليات، مش تنظير.</p>
+    <div class="grid grid-3">
+      <div><div class="num">💊</div><h4>فاهمين المجال</h4><p>المؤسس صيدلي بيدير صيدليات، فكل أداة بتعالج مشكلة حقيقية على أرض الواقع.</p></div>
+      <div><div class="num">🛠️</div><h4>تخصيص على مقاسك</h4><p>محتاج ميزة معينة لشغلك؟ بنظبط الأدوات على طبيعة بيزنسك وفروعك.</p></div>
+      <div><div class="num">🤝</div><h4>دعم بالعربي</h4><p>تكلمنا واتساب في أي وقت، وهنظبطلك كل حاجة خطوة بخطوة لحد ما تشتغل.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <h2 class="sec-title">جاهز تبدأ؟</h2>
+      <p class="sec-sub" style="margin-bottom:0">كلمنا واتساب وقولنا محتاج إيه، وهنرد عليك في أقرب وقت.</p>
+      <div class="socials">
+        <a class="btn btn-wa btn-sm" href="https://wa.me/201094623965" target="_blank" rel="noopener">واتساب</a>
+        <a class="btn btn-ghost btn-sm" href="https://www.facebook.com/profile.php?id=61597059928719" target="_blank" rel="noopener">فيسبوك</a>
+        <a class="btn btn-ghost btn-sm" href="https://www.instagram.com/excelsheetstemplates/" target="_blank" rel="noopener">إنستجرام</a>
+        <a class="btn btn-ghost btn-sm" href="https://www.pinterest.com/excelsheetstemplates/" target="_blank" rel="noopener">بينتيريست</a>
+        <a class="btn btn-ghost btn-sm" href="mailto:dr.mahmoudawad36+business@gmail.com">إيميل</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>حلول تقنية للبزنس © 2026 — كل الحقوق محفوظة</div>
+    <div class="en">Technical Solutions for Business — practical software for pharmacies and small businesses: an attendance &amp; tasks app, sales analytics, and ready-made Excel templates.</div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/201094623965" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.42-18.29A11.8 11.8 0 0 0 12.04 0C5.46 0 .1 5.35.1 11.93c0 2.1.55 4.16 1.59 5.97L0 24l6.24-1.64a11.93 11.93 0 0 0 5.8 1.48h.01c6.58 0 11.94-5.35 11.94-11.93 0-3.19-1.24-6.19-3.52-8.41"/></svg>
+</a>
+
+</body>
+</html>
